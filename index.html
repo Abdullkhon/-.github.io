@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Юлчиев Абдуллохон — Видеомонтажер</title>
+    <style>
+        /* ===== ОБНУЛЕНИЕ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0e14;
+            color: #e8edf5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ===== ШАПКА ===== */
+        header {
+            background: rgba(11, 14, 20, 0.95);
+            padding: 18px 0;
+            border-bottom: 1px solid #1e2632;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #f0c84d;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #e8edf5;
+            font-weight: 300;
+        }
+
+        .nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            font-size: 15px;
+            color: #aab3c9;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            color: #f0c84d;
+        }
+
+        .btn-primary {
+            background: #f0c84d;
+            color: #0b0e14 !important;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #ffd966;
+            transform: scale(1.04);
+        }
+
+        .btn-outline {
+            border: 2px solid #f0c84d;
+            color: #f0c84d !important;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: #f0c84d;
+            color: #0b0e14 !important;
+        }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero {
+            padding: 80px 0 60px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 500px;
+        }
+
+        .hero-text .badge {
+            color: #f0c84d;
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .hero-text h1 span {
+            color: #f0c84d;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #aab3c9;
+            max-width: 540px;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+
+        .hero-image .avatar {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e2632, #2a3442);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 120px;
+            border: 4px solid #f0c84d;
+            box-shadow: 0 0 60px rgba(240, 200, 77, 0.15);
+            user-select: none;
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid #1a212b;
+        }
+
+        .section-title {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: #f0c84d;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .section-title-center {
+            text-align: center;
+            display: block;
+        }
+
+        .section-title-center::after {
+            margin: 8px auto 0;
+        }
+
+        /* ===== ОБО МНЕ ===== */
+        .about-grid {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 2 1 400px;
+            font-size: 16px;
+            color: #c8d0df;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            flex: 1 1 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            background: #121820;
+            padding: 30px 24px;
+            border-radius: 16px;
+            border: 1px solid #1e2632;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #f0c84d;
+        }
+
+        .stat-item .label {
+            font-size: 14px;
+            color: #8892a8;
+        }
+
+        /* ===== УСЛУГИ ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #121820;
+            padding: 32px 24px;
+            border-radius: 16px;
+            border: 1px solid #1e2632;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: #f0c84d;
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-card .icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            color: #8892a8;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .service-card .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #f0c84d;
+        }
+
+        .service-card .price small {
+            font-size: 14px;
+            font-weight: 400;
+            color: #8892a8;
+        }
+
+        /* ===== ОТЗЫВЫ ===== */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: #121820;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid #1e2632;
+        }
+
+        .review-card .text {
+            font-size: 14px;
+            color: #c8d0df;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .review-card .author {
+            font-weight: 700;
+            color: #f0c84d;
+        }
+
+        .review-card .author-info {
+            font-size: 13px;
+            color: #8892a8;
+        }
+
+        /* ===== FAQ ===== */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background: #121820;
+            border: 1px solid #1e2632;
+            border-radius: 12px;
+            padding: 20px 24px;
+        }
+
+        .faq-item h4 {
+            color: #f0c84d;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .faq-item p {
+            color: #aab3c9;
+            font-size: 15px;
+        }
+
+        /* ===== КОНТАКТЫ ===== */
+        .contact-grid {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1 1 240px;
+        }
+
+        .contact-info .email {
+            font-size: 20px;
+            color: #f0c84d;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .contact-form {
+            flex: 2 1 340px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            background: #121820;
+            border: 1px solid #1e2632;
+            border-radius: 10px;
+            color: #e8edf5;
+            font-size: 15px;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #f0c84d;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* ===== ПОДВАЛ ===== */
+        footer {
+            background: #06090e;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid #1a212b;
+            font-size: 14px;
+            color: #6b768b;
+        }
+
+        footer a {
+            color: #8892a8;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            color: #f0c84d;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .hero-image .avatar {
+                width: 200px;
+                height: 200px;
+                font-size: 70px;
+            }
+
+            .nav {
+                gap: 14px;
+            }
+
+            .nav a {
+                font-size: 13px;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav {
+                justify-content: center;
+            }
+
+            .btn-primary,
+            .btn-outline {
+                padding: 8px 18px;
+                font-size: 13px;
+            }
+
+            .about-grid {
+                flex-direction: column;
+            }
+
+            .contact-grid {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 26px;
+            }
+
+            .hero {
+                padding: 40px 0;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== ШАПКА ========== -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">🎬 <span>Юлчиев</span></div>
+            <nav class="nav">
+                <a href="#about">Обо мне</a>
+                <a href="#contact">Услуги</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact" class="btn-primary">Связаться</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== ГЕРОЙ ========== -->
+    <section class="hero container">
+        <div class="hero-text">
+            <span class="badge">🎥 Adobe Premiere Pro Expert</span>
+            <h1>Юлчиев <span>Абдуллохон</span> Мамашарифович</h1>
+            <p>Профессиональный видеомонтажер создаёт качественный контент в Adobe Premiere Pro, превращая видео в увлекательные истории, которые захватывают зрителей.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">📩 Связаться</a>
+                <a href="#contact" class="btn-outline">🎞️ Мои работы</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="avatar">🎬</div>
+        </div>
+    </section>
+
+    <!-- ========== ОБО МНЕ ========== -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Обо мне</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        <strong>Привет, я Абдуллохон!</strong> Я видеомонтажер, и моя работа — это магия в Adobe Premiere Pro. 
+                        Я беру сырые кадры и превращаю их в интересные истории. Каждый проект для меня — это шанс создать что-то особенное.
+                    </p>
+                    <p>
+                        Я люблю делать видео, которые захватывают внимание зрителей. Я стараюсь, чтобы они чувствовали каждую эмоцию и понимали суть рассказа. 
+                        Для меня важно, чтобы контент не только выглядел хорошо, но и достигал своих целей.
+                    </p>
+                    <p>
+                        Каждый раз, когда я заканчиваю монтаж и вижу готовое видео, я чувствую гордость за проделанную работу. 
+                        Это как завершить пазл, где каждая деталь имеет значение. Я верю, что видео может вдохновлять, развлекать и менять жизни.
+                    </p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="number">50+</div>
+                        <div class="label">завершенных проектов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">3</div>
+                        <div class="label">года опыта</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">78%</div>
+                        <div class="label">довольных клиентов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== УСЛУГИ ========== -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title section-title-center">Услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="icon">⚡</span>
+                    <h3>Монтаж Lite</h3>
+                    <p>Легкий и быстрый монтаж для вашего комфорта</p>
+                    <div class="price">1 279 ₽</div>
+                </div>
+                <div class="service-card">
+                    <span class="icon">🎯</span>
+                    <h3>Монтаж Medium</h3>
+                    <p>Профессиональная установка систем для вашего бизнеса и дома</p>
+                    <div class="price">3 356 ₽</div>
+                </div>
+                <div class="service-card">
+                    <span class="icon">💎</span>
+                    <h3>Монтаж Elit</h3>
+                    <p>Профессиональный монтаж с гарантией качества</p>
+                    <div class="price">4 455 ₽</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ОТЗЫВЫ ========== -->
+    <section id="reviews">
+        <div class="container">
+            <h2 class="section-title section-title-center">Отзывы</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <p class="text">
+                        «Я работал с Юлчиевым Абдуллохоном над нашим видео-проектом, и могу смело сказать, что он настоящий профессионал! 
+                        Его мастерство в Adobe Premiere Pro поразило меня. Он сумел преобразовать наш необработанный материал в захватывающую историю, 
+                        которая не только удерживала внимание, но и идеально решала все поставленные задачи.»
+                    </p>
+                    <div class="author">Евгений Ковалев</div>
+                    <div class="author-info">Руководитель проекта</div>
+                </div>
+
+                <div class="review-card">
+                    <p class="text">
+                        «Работа с Абдуллохоном стала настоящим откровением! Его профессионализм и внимание к деталям сделали наш проект невероятно успешным. 
+                        Каждое видео, созданное им в Adobe Premiere Pro, превращает обычные кадры в захватывающие истории. 
+                        Он чётко понимает задачи и всегда предлагает креативные решения.»
+                    </p>
+                    <div class="author">Александр Кузнецов</div>
+                    <div class="author-info">CEO студии "Креатив"</div>
+                </div>
+
+                <div class="review-card">
+                    <p class="text">
+                        «Работа с Абдуллохоном была настоящим удовольствием! Он проявил высокий профессионализм в каждую секунду нашего проекта. 
+                        Благодаря его мастерству наш необработанный видеоматериал превратился в захватывающую историю, 
+                        которая полностью передала замысел. Абдуллохон действительно знает, как сделать контент ярким и запоминающимся.»
+                    </p>
+                    <div class="author">Никита Соловьев</div>
+                    <div class="author-info">Видеопродюсер</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title section-title-center">Часто задаваемые вопросы</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h4>📌 Как быстро вы можете завершить монтаж видео?</h4>
+                    <p>Я стремлюсь завершить проекты в течение 1-2 недель, в зависимости от объема материала и сложности задач. Обсуждение сроков происходит до начала работы.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>📌 Каковы ваши расценки на услуги монтажа?</h4>
+                    <p>Мои расценки зависят от сложности проекта и объема работ. Обычно я предлагаю индивидуальные тарифы, которые оптимальны для ваших нужд.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>📌 Можно ли внести изменения после завершения монтажа?</h4>
+                    <p>Да, вы можете запросить изменения после первых вариантов. Я предлагаю несколько правок, чтобы добиться желаемого результата.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>📌 Какой формат конечного видео вы предоставляете?</h4>
+                    <p>Я предоставляю видео в различных форматах, включая MP4, MOV и AVI, в зависимости от требований вашего проекта.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>📌 Работаете ли вы с проектами любых масштабов?</h4>
+                    <p>Да, я работаю с проектами разного масштаба — от личных видеороликов до крупных коммерческих проектов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== КОНТАКТЫ ========== -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="email">📧 Fixmine9090@gmail.com</span>
+                    <p style="color:#8892a8; margin-bottom:16px;">
+                        Оставьте контакты, и я свяжусь с вами в ближайшее время
+                    </p>
+                </div>
+                <div class="contact-form">
+                    <!-- ВАШ ID УЖЕ ВСТАВЛЕН! -->
+                    <form action="https://formspree.io/f/mvznnvyv" method="POST">
+                        <input type="hidden" name="_subject" value="📩 Новая заявка с сайта-портфолио">
+                        <input type="hidden" name="_captcha" value="false">
+                        
+                        <input type="text" name="name" placeholder="Ваше имя" required>
+                        <input type="tel" name="phone" placeholder="Телефон" required>
+                        <input type="email" name="email" placeholder="Почта" required>
+                        <textarea name="message" placeholder="Опишите задачу кратко..." rows="4" required></textarea>
+                        
+                        <button type="submit" class="btn-primary" style="width:100%;">
+                            📩 Отправить заявку
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ПОДВАЛ ========== -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#about">Обо мне</a>
+                <a href="#contact">Услуги</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Контакты</a>
+            </div>
+            <p>
+                © 2026 Юлчиев Абдуллохон Мамашарифович — Видеомонтажер в Adobe Premiere Pro
+            </p>
+            <p style="margin-top:6px;">
+                <a href="#">Политика конфиденциальности</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
